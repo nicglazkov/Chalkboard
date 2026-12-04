@@ -38,8 +38,7 @@ class ChalkboardRateLimitError(ChalkboardError):
 
 
 class ChalkboardSpendCapError(ChalkboardError):
-    """402 — daily spend cap reached. Resets in 24h. Email
-    hello@chalkboard.studio if you need a higher cap."""
+    """402 — daily spend cap reached. Resets in 24h."""
 
 
 class ChalkboardConflictError(ChalkboardError):

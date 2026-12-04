@@ -8,7 +8,7 @@ version = "0.1.1"
 description = "Python client for the Chalkboard API — generate narrated explainer videos from your code."
 readme = "README.md"
 license = { text = "MIT" }
-authors = [{ name = "Chalkboard", email = "hello@chalkboard.studio" }]
+authors = [{ name = "Chalkboard" }]
 requires-python = ">=3.10"
 dependencies = [
     "httpx>=0.27,<1.0",
