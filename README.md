@@ -217,7 +217,7 @@ Chalkboard can run on a different machine from the one you browse from, for exam
 python run_server.py --host 0.0.0.0 --port 8000
 ```
 
-Then open `http://<that-machine>:8000`. The server has **no authentication**, so only do this on a trusted network. Or keep the default `127.0.0.1` binding and tunnel:
+Then open `http://<that-machine>:8000`. The server has **no authentication**, so only do this on a trusted network. The server answers only to IP addresses, `localhost` and the machine's own host name, so a page on another site can't reach it through DNS rebinding. If you open it by another name (a Tailscale or LAN DNS name), list it in `CHALKBOARD_ALLOWED_HOSTS`, for example `CHALKBOARD_ALLOWED_HOSTS=gpu-box.tailnet.ts.net`. Or keep the default `127.0.0.1` binding and tunnel:
 
 ```bash
 ssh -L 8000:localhost:8000 user@that-machine     # then open http://localhost:8000

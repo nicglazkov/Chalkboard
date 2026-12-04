@@ -16,6 +16,7 @@ from server.library import SQLiteLibraryStore, LibraryStore, VideoMeta
 from server.routes import make_router
 from server.library_routes import make_library_router, make_pages_router
 from server.version_routes import make_version_router
+from server.hostguard import HostOriginGuard
 from pipeline.version import __version__ as CHALKBOARD_VERSION, git as _git_info
 
 
@@ -109,6 +110,8 @@ def create_app(
         yield
 
     app = FastAPI(title="Chalkboard API", version=CHALKBOARD_VERSION or "unknown", lifespan=lifespan)
+    # No login, so refuse forged cross-site requests and DNS rebinding (server/hostguard.py).
+    app.add_middleware(HostOriginGuard)
 
     # API routes (must come before StaticFiles mount)
     app.include_router(make_router(store, library_store))
