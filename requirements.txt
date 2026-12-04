@@ -13,6 +13,9 @@ python-docx
 httpx
 beautifulsoup4
 fastapi>=0.110.0
+# opentelemetry-api 1.46.0 (out 2026-12-04) breaks fastapi 0.165's request telemetry:
+# every request raises TypeError in get_logger(). Lift this once fastapi supports it.
+opentelemetry-api<1.46
 uvicorn[standard]>=0.29.0
 sse-starlette>=1.8.0
 # Optional TTS backends (uncomment as needed):
