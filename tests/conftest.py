@@ -4,6 +4,12 @@ from unittest.mock import MagicMock, AsyncMock
 from pipeline.state import PipelineState
 
 
+@pytest.fixture(autouse=True)
+def _allow_testserver_host(monkeypatch):
+    # Starlette's TestClient sends Host: testserver; the host guard refuses unknown names.
+    monkeypatch.setenv("CHALKBOARD_ALLOWED_HOSTS", "testserver")
+
+
 @pytest.fixture
 def base_state() -> PipelineState:
     return PipelineState(
