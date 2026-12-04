@@ -7,6 +7,10 @@ truth: every change merged to main bumps it and adds an entry here
 (`python scripts/bump_version.py patch "what changed"`). A running server
 reports its version at `/version`.
 
+## [0.9.3] - 2026-12-04
+
+- opentelemetry-api is held below 1.46. 1.46.0 came out today and makes fastapi 0.165 raise on every request, so a fresh install of the web UI would fail
+
 ## [0.9.2] - 2026-12-04
 
 - Security policy with private reporting, and the contact address is out of the SDK metadata
@@ -88,6 +92,7 @@ reports its version at `/version`.
 
 - Self-hosted revival: local Manim rendering (Docker optional), Claude Opus 5.5 by default with per-agent overrides, a design system with six scene templates, word-level narration sync, Aria and Milo on ElevenLabs plus Kokoro and OpenAI, working layout checks, a new web UI built only on live data, `run_stats.json` run records, and CI on every push. See the [release notes](https://github.com/nicglazkov/Chalkboard/releases/tag/v0.3.0).
 
+[0.9.3]: https://github.com/nicglazkov/Chalkboard/tree/v0.9.3
 [0.9.2]: https://github.com/nicglazkov/Chalkboard/tree/v0.9.2
 [0.9.1]: https://github.com/nicglazkov/Chalkboard/tree/v0.9.1
 [0.9.0]: https://github.com/nicglazkov/Chalkboard/tree/v0.9.0
